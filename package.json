@@ -1,0 +1,13 @@
+{
+  "name": "nye-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5327 --strictPort",
+    "build": "vite build --outDir docs",
+    "preview": "vite preview --outDir docs --port 5327 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
