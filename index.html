@@ -26,6 +26,8 @@ button:disabled{opacity:.5;cursor:default}
 /* 湖面：城市倒影、晚霞餘光，往下越來越深 */
 main{position:relative;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#8a4560,#4a2a63 14%,#1f2262 42%,#0b1238)}
 #mirror{position:absolute;inset:0 0 auto;width:100%;height:190px;opacity:.5;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+/* 煙火倒影：跟天空一樣高 */
+#glow{position:absolute;inset:0 0 auto;width:100%;height:190px;opacity:.5;filter:blur(1px);pointer-events:none;mix-blend-mode:screen;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 #pool{position:relative;-webkit-mask:linear-gradient(transparent,#000 14px calc(100% - 28px),transparent);mask:linear-gradient(transparent,#000 14px calc(100% - 28px),transparent);flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;list-style:none;padding:28px 28px 32px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:26px 34px}
 /* 蓮花燈：只露出名字，碰到才在 #tip 顯示願望 */
 #pool li{position:relative;width:130px;cursor:pointer;border-radius:16px;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.45;overflow-wrap:anywhere;text-shadow:0 1px 5px #0b1230,0 0 12px #0b1230}
@@ -93,6 +95,7 @@ aside{grid-area:auto}
 h1{font-size:25px}
 #note{margin:0;font-size:14px}
 #mirror{height:104px}
+#glow{height:104px}
 #pool{padding:14px 10px 20px;gap:16px 10px}
 #pool li{width:calc(33.3% - 8px)}
 #pool b{font-size:14px}
@@ -111,7 +114,7 @@ footer a:hover{color:var(--dusk)}
 .title{display:flex;align-items:center;gap:10px;height:30px;padding:0 12px}
 h1{font-size:15px}
 #note{margin:0;font-size:13px}
-footer,#mirror{display:none}
+footer,#mirror,#glow{display:none}
 body{grid-template-rows:30px minmax(0,1fr)}
 }
 /* 手機開鍵盤：正在打哪邊就只留哪邊 */
@@ -141,6 +144,7 @@ form{padding:6px 8px}
 </header>
 <main aria-label="許願池">
 <svg id="mirror" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="matrix(1 0 0 -1 0 120)" fill="#0b1230"><use href="#city"/><use href="#tower"/></g></svg>
+<canvas id="glow" aria-hidden="true"></canvas>
 <ul id="pool" aria-live="polite"></ul>
 <p id="tip" aria-hidden="true" hidden></p>
 <form id="wishForm">
@@ -170,14 +174,14 @@ form{padding:6px 8px}
 const $ = id => document.getElementById(id)
 
 // ---- 煙火：在頁首放，有人許願就多放一發 ----
-const sky = $('sky'), ctx = sky.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)')
+const sky = $('sky'), ctx = sky.getContext('2d'), glow = $('glow'), water = glow.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)')
 const COLORS = ['#ffb08a', '#fff6e6', '#ff6b4a', '#7fd6ff']
-let sparks = [], nextBurst = 0
-function fit() { sky.width = sky.clientWidth; sky.height = sky.clientHeight }
+let sparks = [], flashes = [], nextBurst = 0
+function fit() { sky.width = sky.clientWidth; sky.height = sky.clientHeight; glow.width = glow.clientWidth; glow.height = glow.clientHeight }
 addEventListener('resize', fit)
 let last = 0
 function draw(t) {
-  if (calm.matches) return ctx.clearRect(0, 0, sky.width, sky.height)
+  if (calm.matches) { ctx.clearRect(0, 0, sky.width, sky.height); water.clearRect(0, 0, glow.width, glow.height); return }
   requestAnimationFrame(draw)
   if (t - last < 33) return // 30fps 就夠，省電
   last = t
@@ -186,6 +190,7 @@ function draw(t) {
     nextBurst = t + 1600
     const x = sky.width * (.3 + Math.random() * .7), y = sky.height * (.1 + Math.random() * .45)
     const color = COLORS[Math.floor(Math.random() * COLORS.length)]
+    flashes.push({ x, color, life: 1 })
     for (let i = 0; i < 44; i++) {
       const a = i / 44 * 2 * Math.PI, v = 2.4 * (i % 2 ? 1 : .6)
       sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color })
@@ -199,6 +204,29 @@ function draw(t) {
     ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 5, p.y - p.vy * 5); ctx.stroke()
   }
   ctx.globalAlpha = 1
+  reflect(t)
+}
+// 湖面反光：把天空那張畫布上下顛倒，一條一條左右晃著貼上來
+function reflect(t) {
+  flashes = flashes.filter(f => (f.life -= .025) > 0)
+  if (!glow.height || !sky.height) return // 矮畫面不顯示
+  water.clearRect(0, 0, glow.width, glow.height)
+  const strip = 2, scale = sky.height / glow.height
+  for (let y = 0; y < glow.height; y += strip) {
+    const sway = Math.sin(y / 10 + t / 320) * (1 + y / 70) // 離岸越遠晃越大
+    water.drawImage(sky, 0, Math.max(0, sky.height - (y + strip) * scale), sky.width, strip * scale, sway, y, glow.width, strip)
+  }
+  // 爆開的瞬間，水面亮一片
+  for (const f of flashes) {
+    const r = glow.height * .6
+    water.save()
+    water.translate(f.x, 0); water.scale(1, 2)
+    const g = water.createRadialGradient(0, 0, 0, 0, 0, r)
+    g.addColorStop(0, f.color); g.addColorStop(1, f.color + '00')
+    water.globalAlpha = f.life * .5; water.fillStyle = g
+    water.fillRect(-r, 0, r * 2, r)
+    water.restore()
+  }
 }
 calm.onchange = () => { if (!calm.matches) requestAnimationFrame(draw) }
 fit(); requestAnimationFrame(draw)
