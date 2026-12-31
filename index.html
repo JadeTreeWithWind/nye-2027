@@ -91,7 +91,7 @@ aside{border-left:0;border-top:1px solid var(--line)}
 <nav aria-label="頻道"></nav>
 <main>
 <iframe id="tv" title="跨年直播" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<div class="info"><p id="now"></p><span>照節目表顯示，「約」是推估時間</span><a id="yt" target="_blank" rel="noopener">播不出來？到 YouTube 看</a></div>
+<div class="info"><p id="now"></p><span>照節目表顯示，部分時間是推估的</span><a id="yt" target="_blank" rel="noopener">播不出來？到 YouTube 看</a></div>
 </main>
 <aside aria-label="聊天室">
 <div class="bar"><p id="status" role="status">連線中…</p><button type="button" id="me" hidden></button></div>
@@ -113,12 +113,12 @@ const $ = id => document.getElementById(id)
 
 // ---- 頻道 ----
 // 節目表：[開始時間, 誰]，null = 結束。來源：NOWnews、TVBS 2026-12-31 整理
-// 只公布順序、沒公布時間的，平均分配時間，第三欄 true = 推估
+// 只公布順序、沒公布時間的，平均分配時間（推估）
 function spread(from, to, names) {
   const min = t => t.slice(0, 2) * 60 + +t.slice(3), a = min(from), step = (min(to) - a) / names.length
   return names.map((n, i) => {
     const m = Math.round(a + i * step)
-    return [String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), n, true]
+    return [String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), n]
   })
 }
 // 「卡司：」開頭 = 沒有可靠的出場順序，只列名單、不猜現在是誰
@@ -135,11 +135,11 @@ const CHANNELS = [
   ['雲林', 'rOB_dCrOqlY', [['19:00', '在地團隊開場'], ['20:00', '蕭秉治、小男孩樂團、阿跨面、BK'], ['22:00', '卓文萱、李子森、李千娜、陳勢安'], ['23:50', '跨年倒數'], ['00:00', '跨年煙火'], ['00:10', '理想混蛋'], ['00:40', null]]],
   ['嘉義市', 'K40ILwr9-yk', [
     ...spread('18:00', '24:00', ['Angie 安吉', 'ACE', 'BK&Vigoz', 'Saturnday', '心動家族', '禾羽 Kimi', 'Ray 黃霆睿', 'Sabrina 胡恂舞', '白安', '張文綺', '羅時豐', '香蕉哥哥', '梁文音', '9m88']),
-    ['00:00', '跨年倒數'], ['00:05', 'U:NUS', true], ['00:30', null]]],
+    ['00:00', '跨年倒數'], ['00:05', 'U:NUS'], ['00:30', null]]],
   ['台南', 'sKKEEsO1cRU', [['18:00', TAINAN], ['00:00', '跨年煙火'], ['00:05', TAINAN], ['00:30', null]]],
   ['高雄', 'QpAJGpK2OU0', [
     ...spread('19:00', '24:00', ['孫淑媚', 'Ozone', 'HUR+', '許富凱', 'Wing Stars', 'Bii 畢書盡', '閻奕格', '宇宙人', 'FLOW', 'TRASH']),
-    ['00:00', '跨年煙火'], ['00:05', '彭佳慧', true], ['01:00', null]]],
+    ['00:00', '跨年煙火'], ['00:05', '彭佳慧'], ['01:00', null]]],
   ['屏東', 'y04xATueGHs', [['19:00', '卡司：李聖傑、龍大Set、FEniX、閻奕格、曹雅雯、羅文裕、小樂吳思賢、戴曉君、舞炯恩、莊馨蒂、洪暐哲、林亭翰、Juice Boy'], ['00:30', null]]],
   ['宜蘭', 'ZedaDD-tmMY', [['19:00', '卡司：魏如萱、丁噹、李雅英、派偉俊、李英宏、魏嘉瑩、許含光、JUD 陳泳希、VERA、Ni!KA、babyMINT、BCRUSH、子樸 VENK、徐靖、悠悠UU']]],
   ['花蓮', 'nKZtpu-kq9U', [
@@ -182,10 +182,10 @@ for (const [label, id] of CHANNELS) {
 function renderLineup() {
   CHANNELS.forEach(([, id, list], i) => {
     const { now, next } = lineup(list, Date.now())
-    const who = !now ? '還沒開始' : now[1] ? (now[2] ? '約 ' : '') + now[1] : '節目結束'
+    const who = !now ? '還沒開始' : now[1] || '節目結束'
     const el = nav.children[i].lastChild
     if (el.textContent !== who) el.textContent = nav.children[i].title = who
-    if (id === current) $('now').textContent = (now && now[1] && !now[1].startsWith('卡司：') ? '現在：' : '') + who + (next && next[1] ? `　接著 ${next[2] ? '約 ' : ''}${next[0]} ${next[1]}` : '')
+    if (id === current) $('now').textContent = (now && now[1] && !now[1].startsWith('卡司：') ? '現在：' : '') + who + (next && next[1] ? `　接著 ${next[0]} ${next[1]}` : '')
   })
 }
 play((CHANNELS.find(c => c[1] === location.hash.slice(1)) || CHANNELS[0])[1])
@@ -283,6 +283,7 @@ const owed = new Map() // 新來的人 → 還沒有人給他的訊息 id
 const seen = new Set(), online = new Set(), me = crypto.randomUUID()
 function clean(m) {
   if (!m || typeof m.name !== 'string' || typeof m.text !== 'string' || !m.text.trim()) return
+  if (m.id === 'old1') return // 開發時漏出去的測試訊息，還存在一些人的瀏覽器裡
   return {
     id: typeof m.id === 'string' ? m.id.slice(0, 40) : crypto.randomUUID(),
     t: m.t > 0 ? Math.min(m.t, Date.now()) : Date.now(),
