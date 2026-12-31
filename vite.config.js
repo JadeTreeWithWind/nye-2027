@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite'
 
 const OUT = 'docs', FILE = OUT + '/index.html'
 
-// 打包後加上 CSP：只准跑這一頁自己的程式，只准連 Supabase 聊天室。
+// 打包後加上 CSP：只准跑這一頁自己的程式，只准連 Supabase。
 // GitHub Pages 不能設 HTTP 標頭，所以寫在 <meta>；frame-ancestors 在 <meta> 無效，不放。
 const csp = supabaseUrl => ({
   name: 'csp',
@@ -22,7 +22,7 @@ const csp = supabaseUrl => ({
       `script-src ${hash('script')}`,
       `style-src ${hash('style')}`,
       'img-src data:',
-      `connect-src ${supabaseUrl.replace('https', 'wss')}`,
+      `connect-src ${supabaseUrl} ${supabaseUrl.replace('https', 'wss')}`,
       "base-uri 'none'",
       "form-action 'none'",
     ].join('; ')

@@ -149,7 +149,7 @@ form{padding:6px 8px}
 <aside aria-label="聊天室">
 <div class="bar"><p id="status" role="status">連線中…</p><button type="button" id="me" hidden></button></div>
 <!-- ponytail: 置頂寫死在這裡，過期要手動刪掉再發布 -->
-<p class="pin"><span aria-hidden="true">📌</span> <b>韜</b> 預計11點開始線上聊天桌遊</p>
+<p class="pin"><span aria-hidden="true">📌</span> <b>韜</b> 留下你的新年新希望吧</p>
 <div id="log" role="log"></div>
 <div id="emojis" hidden></div>
 <form id="form">
@@ -201,9 +201,10 @@ function draw(t) {
 calm.onchange = () => { if (!calm.matches) requestAnimationFrame(draw) }
 fit(); requestAnimationFrame(draw)
 
-// ---- 聊天室：Supabase Realtime Broadcast，不建資料表 ----
+// ---- 聊天室：Supabase Realtime Broadcast，聊天不進資料庫，只有願望會 ----
 // ponytail: 直接用 WebSocket，省掉 supabase-js；要登入再換
-const WS = '%VITE_SUPABASE_URL%'.replace('https', 'wss') + '/realtime/v1/websocket?vsn=1.0.0&apikey=%VITE_SUPABASE_KEY%'
+const API = '%VITE_SUPABASE_URL%', KEY = '%VITE_SUPABASE_KEY%'
+const WS = API.replace('https', 'wss') + '/realtime/v1/websocket?vsn=1.0.0&apikey=' + KEY
 const aside = document.querySelector('aside'), TOPIC = 'realtime:nye-2027'
 const log = $('log'), nameBox = $('name'), textBox = $('text'), sendBtn = $('send'), pool = $('pool')
 let ws, ref = 0, retry = 0, joined = false, joinedAt = 0, askAgain, lastSent = 0
@@ -282,7 +283,7 @@ function renderPool(fresh) {
   $('note').textContent = all.length ? `${all.length} 個願望，碰一下蓮花看內容` : '新年快樂，來點第一盞燈吧'
 }
 // ---- 紀錄：存在自己的瀏覽器；剛進來的人向在線的人要最近 50 則訊息和 50 個願望 ----
-// ponytail: 不建資料表。所有人都離開後，新來的人就看不到舊訊息；要永久保存再建表
+// ponytail: 聊天不存資料庫。所有人都離開後，新來的人就看不到舊聊天；願望另外存在 nye_wishes
 let msgs = []
 // 分開算，聊天再多也不會把願望擠掉。聊天放後面：舊網頁只收最後 50 則
 const recent = n => [...msgs.filter(isWish).slice(-n), ...msgs.filter(m => !isWish(m)).slice(-n)]
@@ -412,6 +413,27 @@ function receive(event, x) {
     add(x.msgs.slice(-100))
   }
 }
+// ---- 願望存資料庫：表和權限在 nye_wishes.sql ----
+const WISHES = API + '/rest/v1/nye_wishes'
+async function saveWish(m, tries = 0) {
+  try {
+    const r = await fetch(WISHES, {
+      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: m.id, name: m.name, text: m.text }),
+    })
+    if (r.status < 500 && r.status !== 429) return // 409 = 已經存過了
+  } catch {}
+  if (tries < 5) setTimeout(saveWish, 2000 * 2 ** tries, m, tries + 1)
+}
+async function loadWishes() {
+  const r = await fetch(WISHES + '?select=id,name,text,created_at&order=created_at.desc&limit=200', { headers: { apikey: KEY } })
+  if (!r.ok) return
+  const rows = await r.json(), saved = new Set(rows.map(w => w.id))
+  add(rows.map(w => ({ ...w, t: Date.parse(w.created_at) })))
+  // 建表前許的願、還開著舊網頁的人許的願，只在大家的瀏覽器裡：幫忙補存。只補元旦當天的，之後刪掉的才不會復活
+  for (const m of msgs) if (isWish(m) && !saved.has(m.id) && m.t < Date.parse('2027-01-02T00:00+08:00')) saveWish(m)
+}
+loadWishes().catch(() => {}) // 讀不到就先用瀏覽器裡的紀錄
 let myName = '', asked = false, pending
 function setName(n) {
   myName = n = cut(n, 16)
@@ -477,10 +499,10 @@ function submit(e, box, max, prefix) {
   sendMsg(m)
   add([m])
   box.value = ''
-  return true
+  return m
 }
 $('form').onsubmit = e => { if (submit(e, textBox, 200, '')) toBottom() }
-$('wishForm').onsubmit = e => { if (submit(e, $('wish'), WISH_MAX, 'w-')) pool.scrollTop = 0 }
+$('wishForm').onsubmit = e => { const m = submit(e, $('wish'), WISH_MAX, 'w-'); if (m) { saveWish(m); pool.scrollTop = 0 } }
 // 按按鈕時游標留在打字框，手機版面才不會跳動害人點空
 sendBtn.onmousedown = $('toss').onmousedown = e => e.preventDefault()
 connect()
