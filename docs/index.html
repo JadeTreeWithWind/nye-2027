@@ -19,7 +19,7 @@
 <nav aria-label="頻道"></nav>
 <main>
 <iframe id="tv" title="跨年直播" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<div class="info"><p id="now"></p><span>時間照公布的節目表，現場可能有誤差</span><a id="yt" target="_blank" rel="noopener">播不出來？到 YouTube 看</a></div>
+<div class="info"><p id="now"></p><span>照節目表顯示，「約」是推估時間</span><a id="yt" target="_blank" rel="noopener">播不出來？到 YouTube 看</a></div>
 </main>
 <aside aria-label="聊天室">
 <p id="status" role="status">聊天室連線中…</p>
@@ -35,15 +35,25 @@ const $ = id => document.getElementById(id)
 
 // ---- 頻道 ----
 // 節目表：[開始時間, 誰]，null = 結束。來源：NOWnews、TVBS 2026-12-31 整理
-const TAIPEI = [['19:00', '八三夭'], ['19:40', '5566'], ['20:05', '主持人、街舞'], ['20:15', 'Gummy B'], ['20:45', '孫盛希'], ['21:10', '小龍女'], ['21:20', '麋先生'], ['22:00', '街舞表演'], ['22:10', '戴愛玲'], ['22:35', 'YENA'], ['23:15', 'A-Lin'], ['23:45', '倒數、101 煙火'], ['00:06', '盧廣仲'], ['01:00', null]]
+// 只公布順序、沒公布時間的，平均分配時間，第三欄 true = 推估
+function spread(from, to, names) {
+  const min = t => t.slice(0, 2) * 60 + +t.slice(3), a = min(from), step = (min(to) - a) / names.length
+  return names.map((n, i) => {
+    const m = Math.round(a + i * step)
+    return [String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), n, true]
+  })
+}
 const CHANNELS = [
-  ['台北（中時）', 'ZEMGY882CTY', TAIPEI],
-  ['台北（中視）', 'u50KS2eRr2M', TAIPEI],
+  ['台北', 'ZEMGY882CTY', [['19:00', '八三夭'], ['19:40', '5566'], ['20:05', '主持人、街舞'], ['20:15', 'Gummy B'], ['20:45', '孫盛希'], ['21:10', '小龍女'], ['21:20', '麋先生'], ['22:00', '街舞表演'], ['22:10', '戴愛玲'], ['22:35', 'YENA'], ['23:15', 'A-Lin'], ['23:45', '倒數、101 煙火'], ['00:06', '盧廣仲'], ['01:00', null]]],
   ['新北淡水', 'TpoWVegk_-Q', [['19:10', '八角塔男聲合唱團、Fubon Angels'], ['19:40', '江美琪'], ['20:10', '貴賓祝福'], ['20:27', '跨河煙火'], ['20:45', '范逸臣'], ['21:15', null]]],
   ['新竹', 'qi_4frDdrHA', [['19:00', '香蕉哥哥'], ['19:30', 'L!ght Girls'], ['20:03', '黃宇寒'], ['20:20', '呂士軒'], ['20:50', '郭家瑋'], ['21:20', '王齊麟'], ['21:50', '鼓鼓呂思緯'], ['22:20', '南珉貞'], ['22:50', '陳華'], ['23:20', '蕭煌奇'], ['00:00', '跨年煙火'], ['00:05', 'Ozone'], ['00:30', null]]],
   ['雲林', 'rOB_dCrOqlY', [['19:00', '在地團隊開場'], ['20:00', '蕭秉治、小男孩樂團、阿跨面、BK'], ['22:00', '卓文萱、李子森、李千娜、陳勢安'], ['23:50', '跨年倒數'], ['00:00', '跨年煙火'], ['00:10', '理想混蛋'], ['00:40', null]]],
-  ['台南', 'sKKEEsO1cRU', [['18:00', '頌樂、玖壹壹、申原昊等 14 組', '卡司'], ['00:30', null]]],
-  ['花蓮', 'nKZtpu-kq9U', [['19:00', '洪佩瑜、馬傑森、阿布絲、康士坦的變化球等'], ['22:10', '巫啟賢'], ['23:00', '溫流 ONEW'], ['23:50', '倒數、高空煙火'], ['00:05', '5566'], ['00:30', null]]],
+  ['台南', 'sKKEEsO1cRU', [
+    ...spread('18:00', '24:00', ['illu5ion 幻影舞團', 'OA-IDS KIDS＋芃芃', 'NEORA from Nee+studio', 'POP-CORN 等團體', 'Dena', '陳華', 'ARKis', '小宇 宋念宇', '康康', '曾瑋中', '艾怡良', 'Dwagie', 'Saturnday', 'AcQUA 源少年', '申原昊', '邱鋒澤', '頌樂']),
+    ['00:00', '跨年煙火'], ['00:05', '玖壹壹', true], ['00:30', null]]],
+  ['花蓮', 'nKZtpu-kq9U', [
+    ...spread('19:00', '22:10', ['ELL&s', '沒有才能', '洪佩瑜', 'BARDI', 'YAPPY', '阿卡西檔案局', '馬傑森', '阿布絲', '康士坦的變化球 KST']),
+    ['22:10', '巫啟賢'], ['23:00', '溫流 ONEW'], ['23:50', '倒數、高空煙火'], ['00:05', '5566'], ['00:30', null]]],
   ['台東', 'tE_Ggfhwon0', [['17:30', '徐佳瑩'], ['18:40', '彭佳慧'], ['19:50', '滅火器'], ['21:00', '蔡健雅'], ['22:00', '韋禮安'], ['23:10', '告五人'], ['00:00', '跨年煙火'], ['00:10', '圭賢'], ['00:40', '張惠春'], ['01:00', null]]],
 ]
 const NEW_YEAR = Date.parse('2027-01-01T00:00+08:00')
@@ -80,10 +90,10 @@ for (const [label, id] of CHANNELS) {
 function renderLineup() {
   CHANNELS.forEach(([, id, list], i) => {
     const { now, next } = lineup(list, Date.now())
-    const who = !now ? '還沒開始' : now[1] || '節目結束'
+    const who = !now ? '還沒開始' : now[1] ? (now[2] ? '約 ' : '') + now[1] : '節目結束'
     const el = nav.children[i].lastChild
     if (el.textContent !== who) el.textContent = who
-    if (id === current) $('now').textContent = (now && now[1] ? (now[2] || '現在') + '：' : '') + who + (next && next[1] ? `　接著 ${next[0]} ${next[1]}` : '')
+    if (id === current) $('now').textContent = (now && now[1] ? '現在：' : '') + who + (next && next[1] ? `　接著 ${next[2] ? '約 ' : ''}${next[0]} ${next[1]}` : '')
   })
 }
 play((CHANNELS.find(c => c[1] === location.hash.slice(1)) || CHANNELS[0])[1])
