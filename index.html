@@ -49,6 +49,8 @@ dialog label{grid-column:1/-1;font-size:20px;font-weight:700}
 dialog input{display:block;width:100%;margin-top:10px;background:var(--panel);font-weight:400;font-size:16px}
 dialog form button{width:auto;border-radius:8px}
 dialog form button:last-child{background:var(--red);color:#fff;font-weight:700}
+.pin{padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px}
+.pin b{color:var(--dusk);margin-right:4px}
 #log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 14px;font-size:15px}
 #log div{display:flex;gap:12px;padding:6px 0}
 #log i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 13px system-ui,"Microsoft JhengHei",sans-serif}
@@ -103,8 +105,11 @@ aside{border-top:0;border-left:1px solid var(--line)}
 .bar{padding:0 12px}
 form{padding:6px 8px}
 }
+/* 矮畫面開表情面板、小手機開鍵盤：讓位給打字框 */
+@media(max-height:560px){aside:has(#emojis:not([hidden])) :is(.bar,.pin){display:none}}
+@media(max-height:420px) and (max-width:559px){nav,.pin{display:none}}
 /* 橫放又開鍵盤：只留影片、訊息、打字框 */
-@media(max-height:300px){nav,.bar,.info{display:none}}
+@media(max-height:300px){nav,.bar,.pin,.info{display:none}#log{padding-block:0}}
 </style>
 </head>
 <body>
@@ -120,6 +125,8 @@ form{padding:6px 8px}
 </main>
 <aside aria-label="聊天室">
 <div class="bar"><p id="status" role="status">連線中…</p><button type="button" id="me" hidden></button></div>
+<!-- ponytail: 置頂寫死在這裡，過期要手動刪掉再發布 -->
+<p class="pin"><span aria-hidden="true">📌</span> <b>韜</b> 預計11點開始線上聊天桌遊</p>
 <div id="log" role="log"></div>
 <div id="emojis" hidden></div>
 <form id="form">
@@ -317,16 +324,26 @@ function clean(m) {
     name: cut(m.name, 16) || '路人', text: cut(m.text, 200),
   }
 }
+// 停在最新訊息；往上翻舊訊息時不拉回來
+let atBottom = true, logHeight = 0
+const toBottom = () => { log.scrollTop = log.scrollHeight }
+function updateAtBottom() {
+  if (log.clientHeight !== logHeight) return // 高度剛變，位置還不準，等下面處理完
+  atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 60
+}
+log.onscroll = updateAtBottom
+// 手機轉向、打開鍵盤時高度會變
+new ResizeObserver(() => { logHeight = log.clientHeight; if (atBottom) toBottom() }).observe(log)
 function add(list) {
   const fresh = list.slice(-200).map(clean).filter(m => m && !seen.has(m.id) && seen.add(m.id))
   if (!fresh.length) return
+  updateAtBottom()
   msgs = [...msgs, ...fresh].sort((a, b) => a.t - b.t).slice(-200)
-  const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 60
   if (fresh.length === 1 && msgs.at(-1) === fresh[0]) {
     log.append(bubble(fresh[0]))
     if (log.childElementCount > 200) log.firstChild.remove()
   } else log.replaceChildren(...msgs.map(bubble))
-  if (atBottom) log.scrollTop = log.scrollHeight // 往上翻舊訊息時不拉回來
+  if (atBottom) toBottom()
   saving ||= setTimeout(save, 1000) // 訊息多時一秒只存一次
 }
 let saving = 0
@@ -468,7 +485,7 @@ for (const x of ['🎉', '🎆', '🥳', '❤️', '😂', '🔥', '👏', '💯
   b.onclick = () => { if ((textBox.value + x).length <= 200) textBox.value += x }
   $('emojis').append(b)
 }
-$('emoji').onclick = () => { $('emoji').ariaExpanded = String(!($('emojis').hidden = !$('emojis').hidden)); log.scrollTop = log.scrollHeight }
+$('emoji').onclick = () => { $('emoji').ariaExpanded = String(!($('emojis').hidden = !$('emojis').hidden)) }
 $('form').onsubmit = e => {
   e.preventDefault()
   const text = cut(textBox.value, 200), name = myName
@@ -478,7 +495,7 @@ $('form').onsubmit = e => {
   const m = { id: crypto.randomUUID(), t: Date.now(), name, text }
   sendMsg(m)
   add([m])
-  log.scrollTop = log.scrollHeight
+  toBottom()
   textBox.value = ''
 }
 connect()
