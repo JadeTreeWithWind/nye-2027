@@ -3,65 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0b1230">
 <meta name="description" content="把 2027 的新年願望丟進池裡，和大家一起許願、聊天。">
 <title>2027 新年許願池</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxYjI1NjAiLz48ZyBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0zMi4wIDIyLjBMMzIuMCA3LjAiIHN0cm9rZT0iI2ZmZjZlNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTM5LjEgMjQuOUw0OS43IDE0LjMiIHN0cm9rZT0iI2ZmNWE0ZCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTQyLjAgMzIuMEw1Ny4wIDMyLjAiIHN0cm9rZT0iI2ZmZjZlNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTM5LjEgMzkuMUw0OS43IDQ5LjciIHN0cm9rZT0iI2ZmNWE0ZCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTMyLjAgNDIuMEwzMi4wIDU3LjAiIHN0cm9rZT0iI2ZmZjZlNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTI0LjkgMzkuMUwxNC4zIDQ5LjciIHN0cm9rZT0iI2ZmNWE0ZCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTIyLjAgMzIuMEw3LjAgMzIuMCIgc3Ryb2tlPSIjZmZmNmU2IiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBkPSJNMjQuOSAyNC45TDE0LjMgMTQuMyIgc3Ryb2tlPSIjZmY1YTRkIiBzdHJva2Utd2lkdGg9IjYiLz48L2c+PC9zdmc+">
-<link rel="dns-prefetch" href="%VITE_SUPABASE_URL%">
+<link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin>
 <style>
 *{box-sizing:border-box;margin:0}
 :root{color-scheme:dark;--night:#0b1230;--panel:#17204a;--line:#2f3b74;--text:#fff6e6;--dim:#b4bce0;--dusk:#ffb08a;--red:#d8322f}
 body{height:100dvh;display:grid;grid-template:190px minmax(0,1fr) auto/minmax(0,1fr) 340px;background:var(--night);color:var(--text);font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
-header{position:relative;overflow:hidden;background:linear-gradient(#0b1230,#2a1a4e 45%,#7d3357 78%,#e08a62)}
-header svg{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;overflow:hidden;background:linear-gradient(#1b2760,#3a3576 55%,#7d527a)}
+header svg{position:absolute}
+#skyArt,#lakeArt{position:absolute;left:0}
+#skyArt{bottom:0}
+#lakeArt{top:0;opacity:.65}
 #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.title{position:relative;padding:24px 32px;text-shadow:0 1px 12px #0b1230}
-h1{font-size:40px;line-height:1.2;letter-spacing:.06em}
-#note{margin-top:4px;color:#ffd9c2}
+.title{position:relative;padding:24px 32px;text-shadow:0 2px 3px #0a1338,0 0 14px #0a1338,0 0 28px #0a1338}
+h1{font:600 42px/1.2 "Noto Serif TC","Source Han Serif TC","Songti TC",system-ui,"Microsoft JhengHei",serif;letter-spacing:.1em}
+#note{margin-top:6px;color:#ffd9c2;font-size:15px;letter-spacing:.04em}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-height:44px;padding:0 14px}
 button{cursor:pointer}
 button:hover{border-color:var(--dusk)}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--dusk);outline-offset:2px}
-/* 湖面：城市倒影、晚霞餘光，往下越來越深 */
-main{position:relative;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#8a4560,#4a2a63 14%,#1f2262 42%,#0b1238)}
-#mirror{position:absolute;inset:0 0 auto;width:100%;height:190px;opacity:.5;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
-/* 煙火倒影：跟天空一樣高 */
-#glow{position:absolute;inset:0 0 auto;width:100%;height:190px;opacity:.5;filter:blur(1px);pointer-events:none;mix-blend-mode:screen;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
-#pool{position:relative;-webkit-mask:linear-gradient(transparent,#000 14px calc(100% - 28px),transparent);mask:linear-gradient(transparent,#000 14px calc(100% - 28px),transparent);flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;list-style:none;padding:28px 28px 32px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:26px 34px}
+/* 底色跟油畫接近，畫好之前先墊著 */
+main{position:relative;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#4a3d6c,#232f68 30%,#121d4b)}
+/* 水面的光：城市燈火、煙火倒影、波光，都畫在這張畫布 */
+#glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pool{position:relative;-webkit-mask:linear-gradient(transparent,#000 14px calc(100% - 28px),transparent);mask:linear-gradient(transparent,#000 14px calc(100% - 28px),transparent);flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;list-style:none;padding:28px 28px 32px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:16px 34px}
 /* 蓮花燈：只露出名字，碰到才在 #tip 顯示願望 */
-#pool li{position:relative;width:130px;cursor:pointer;border-radius:16px;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.45;overflow-wrap:anywhere;text-shadow:0 1px 5px #0b1230,0 0 12px #0b1230}
+#pool li{position:relative;width:130px;cursor:pointer;border-radius:16px;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.45;overflow-wrap:anywhere;text-shadow:0 1px 2px #0a1338,0 0 6px #0a1338,0 0 12px #0a1338}
 #pool li:nth-child(even){margin-top:30px}
-#pool li::before{content:"";position:absolute;top:-34px;left:50%;width:170px;height:130px;margin-left:-85px;background:radial-gradient(closest-side,#ffb08a66,#ff7a7a1f 55%,transparent);pointer-events:none}
-#pool svg{position:relative;width:84px;height:50px;margin-bottom:8px;color:#e8607a}
-#pool li:nth-child(3n) svg{color:#f07a55}
-#pool li:nth-child(4n+1) svg{color:#c45a9a}
+#pool li::before{content:"";position:absolute;top:-30px;left:50%;width:180px;height:140px;margin-left:-90px;background:radial-gradient(closest-side,#ffc08a59,#ff7a7a1f 50%,transparent);pointer-events:none}
+#pool svg{position:relative;width:96px;height:63px;margin-bottom:4px;color:#dc6384}
+#pool li:nth-child(3n) svg{color:#e38468}
+#pool li:nth-child(4n+1) svg{color:#a877bb}
 #pool p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#pool b{position:relative;max-width:100%}
+#pool b{position:relative;max-width:100%;unicode-bidi:isolate;font-size:15px;font-weight:600;color:#ffe9d6}
 #pool li:is(:hover,:focus) b{color:#fff}
-#tip{text-wrap:balance;position:absolute;top:0;left:0;z-index:1;width:max-content;max-width:min(260px,calc(100% - 16px));padding:10px 16px;border:1px solid #ffb08a80;border-radius:16px;background:#0b1238f2;box-shadow:0 6px 24px #0008;text-align:center;overflow-wrap:anywhere;pointer-events:none}
-#tip[hidden]{display:none}
-#tip{animation:tip .25s ease-out}
+#tip{text-wrap:balance;position:absolute;top:0;left:0;z-index:1;width:max-content;max-width:min(260px,calc(100% - 16px));padding:10px 16px;border:1px solid #ffc9ae73;border-radius:16px;background:#131d4ef5;box-shadow:0 8px 32px #0009,0 0 24px #ffb08a26;text-align:center;overflow-wrap:anywhere;pointer-events:none;animation:tip .25s ease-out}
 @keyframes tip{from{opacity:0}}
-#pool b{unicode-bidi:isolate;font-size:15px;font-weight:400;color:#ffd9c2}
-/* ponytail: 只讓最新 30 盞漂動，願望多時手機才不會卡 */
+/* ponytail: 只讓最新 30 盞搖晃、發光，願望多時手機才不會卡 */
 #pool li:nth-child(-n+30) svg{animation:bob 3.5s var(--wait) ease-in-out infinite alternate}
+#pool li:nth-child(-n+30)::before{animation:breathe 2.6s var(--wait) ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.7}}
 #pool li.drop{animation:drop 1s cubic-bezier(.2,.7,.3,1)}
 #pool li.drop::after{content:"";position:absolute;top:18px;left:50%;width:180px;height:50px;margin-left:-90px;border:1px solid #ffe6d6;border-radius:50%;opacity:0;pointer-events:none;animation:ring 2s .6s ease-out 2}
 @keyframes bob{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @keyframes drop{from{transform:translateY(-70px);opacity:0}}
 @keyframes ring{from{transform:scale(.3);opacity:.8}to{transform:scale(1.3);opacity:0}}
-@media(prefers-reduced-motion:reduce){#pool li,#pool li::after,#pool svg{animation:none!important}}
-aside{grid-area:1/2/3/3;position:relative;min-height:0;display:flex;flex-direction:column;background:#0d1538;border-left:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){#pool li,#pool li::before,#pool li::after,#pool svg{animation:none!important}}
+aside{grid-area:1/2/3/3;position:relative;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#131b48,#0c1236 40%,#090e2a);border-left:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line)}
 #status{flex:1;font-size:16px}
 #me{min-height:36px;max-width:60%;padding:0 8px;border:0;background:none;color:var(--dim);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#me[hidden]{display:none}
 dialog{margin:auto;width:min(340px,90vw);padding:20px;border:1px solid var(--line);border-radius:14px;background:#111a40;color:var(--text)}
 dialog::backdrop{background:#000a}
 dialog form{border:0;display:grid;grid-template-columns:1fr 1fr;padding:0;gap:12px}
 dialog label{grid-column:1/-1;font-size:20px;font-weight:700}
-dialog input{display:block;width:100%;margin-top:10px;background:var(--panel);font-weight:400;font-size:16px}
+dialog input{display:block;width:100%;margin-top:10px;font-weight:400;font-size:16px}
 dialog form button{width:auto;border-radius:8px}
 dialog form button:last-child{background:var(--red);color:#fff;font-weight:700}
 .pin{padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px}
@@ -77,10 +78,11 @@ form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
 #text,#wish{flex:1;min-width:0;border:0;background:none;padding:0 0 0 16px;outline:0}
 form button{flex:none;width:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--panel)}
 form svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#send,#toss{background:var(--red);color:#fff}
-#toss{width:auto;padding:0 20px;border-radius:22px;font-weight:700}
+#send,#toss{background:linear-gradient(#ea4f42,#c42638);color:#fff}
+#toss{width:auto;padding:0 20px;border-radius:22px;font-weight:700;letter-spacing:.1em;box-shadow:0 4px 20px #e0453e59,inset 0 1px #ffffff40}
 #wishForm{position:relative;width:min(640px,100%);margin:0 auto;border:0;padding:8px 16px 18px}
-#wishForm .pill{background:#0b1238cc;box-shadow:inset 0 0 0 1px #ffffff2e}
+#wishForm .pill{background:#0a1136d9;box-shadow:inset 0 0 0 1px #ffc9ae59,0 4px 24px #050a2080}
+#toss:hover:enabled{background:linear-gradient(#f4604f,#d22f40)}
 #wish::placeholder{color:#c3c9e8}
 form:has(#text:placeholder-shown) #send,form:not(:has(#text:placeholder-shown)) #heart{display:none}
 #emojis{display:grid;grid-template-columns:repeat(8,1fr);padding:6px 8px;border-top:1px solid var(--line)}
@@ -94,13 +96,11 @@ aside{grid-area:auto}
 .title{padding:12px 16px}
 h1{font-size:25px}
 #note{margin:0;font-size:14px}
-#mirror{height:104px}
-#glow{height:104px}
 #pool{padding:14px 10px 20px;gap:16px 10px}
 #pool li{width:calc(33.3% - 8px)}
 #pool b{font-size:14px}
 #pool li:nth-child(even){margin-top:18px}
-#pool svg{width:68px;height:40px;margin-bottom:5px}
+#pool svg{width:76px;height:50px;margin-bottom:3px}
 #wishForm{padding:6px 10px 10px}
 aside{border-left:0;border-top:1px solid var(--line)}
 .bar{padding:4px 12px}
@@ -114,7 +114,7 @@ footer a:hover{color:var(--dusk)}
 .title{display:flex;align-items:center;gap:10px;height:30px;padding:0 12px}
 h1{font-size:15px}
 #note{margin:0;font-size:13px}
-footer,#mirror,#glow{display:none}
+footer,#glow{display:none}
 body{grid-template-rows:30px minmax(0,1fr)}
 }
 /* 手機開鍵盤：正在打哪邊就只留哪邊 */
@@ -138,12 +138,13 @@ form{padding:6px 8px}
 </head>
 <body>
 <header>
-<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="w" width="43" height="26" patternUnits="userSpaceOnUse"><path d="M4 5h1.500v2h-1.500zM19 11h1.500v2h-1.500zM31 4h1.500v2h-1.500zM36 19h1.500v2h-1.500zM11 20h1.500v2h-1.500z" fill="#ffcfa8" opacity=".8"/></pattern><linearGradient id="petal" x2="0" y2="1"><stop stop-color="#ff9aa2"/><stop offset="1" stop-color="#fff3df"/></linearGradient><symbol id="lotus" viewBox="0 0 80 48"><path d="M40 4C50 14 50 28 40 36C30 28 30 14 40 4ZM24 9C36 14 41 26 38 36C27 33 21 21 24 9ZM56 9C44 14 39 26 42 36C53 33 59 21 56 9Z" fill="currentColor"/><path d="M10 17C24 18 35 26 37 37C23 38 12 30 10 17ZM70 17C56 18 45 26 43 37C57 38 68 30 70 17Z" fill="url(#petal)" opacity=".85"/><ellipse cx="40" cy="25" rx="7" ry="10" fill="#fff6e6"/><path d="M3 29C16 26 30 30 38 39C24 44 9 40 3 29ZM77 29C64 26 50 30 42 39C56 44 71 40 77 29ZM40 22C49 28 49 38 40 43C31 38 31 28 40 22Z" fill="url(#petal)"/></symbol><path id="city" d="M0 120V77H26V104H80V86H106V81H148V86H202V94H236V95H270V98H304V85H346V86H372V97H414V98H440V93H482V101H516V80H558V76H600V94H634V94H688V79H722V95H776V87H818V82H844V79H878V96H904V98H958V98H984V94H1038V82H1064V98H1098V104H1124V104H1178V99H1200V120Z"/><path id="tower" d="M780 120L786 86H814L820 120ZM788 86L785 79H815L812 86ZM788 79L785 72H815L812 79ZM788 72L785 65H815L812 72ZM788 65L785 58H815L812 65ZM788 58L785 51H815L812 58ZM788 51L785 44H815L812 51ZM788 44L785 37H815L812 44ZM788 37L785 30H815L812 37ZM791 30V24H809V30ZM796 24V17H804V24ZM799 17V4H801V17Z"/></defs><use href="#city" fill="#0b1230"/><use href="#city" fill="url(#w)"/><use href="#tower" fill="#0b1230"/></svg>
+<svg width="0" height="0" aria-hidden="true"><defs><path id="city" d="M0 120V77H26V104H80V86H106V81H148V86H202V94H236V95H270V98H304V85H346V86H372V97H414V98H440V93H482V101H516V80H558V76H600V94H634V94H688V79H722V95H776V87H818V82H844V79H878V96H904V98H958V98H984V94H1038V82H1064V98H1098V104H1124V104H1178V99H1200V120Z"/><path id="tower" d="M780 120L786 86H814L820 120ZM788 86L785 79H815L812 86ZM788 79L785 72H815L812 79ZM788 72L785 65H815L812 72ZM788 65L785 58H815L812 65ZM788 58L785 51H815L812 58ZM788 51L785 44H815L812 51ZM788 44L785 37H815L812 44ZM788 37L785 30H815L812 37ZM791 30V24H809V30ZM796 24V17H804V24ZM799 17V4H801V17Z"/><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="50" cy="46" r="42"><stop stop-color="#fffbea"/><stop offset=".3" stop-color="#ffe3bd" stop-opacity=".85"/><stop offset=".7" stop-color="#ffb9a0" stop-opacity=".3"/><stop offset="1" stop-color="#ffb9a0" stop-opacity="0"/></radialGradient><symbol id="lotus" viewBox="0 0 100 66"><ellipse cx="50" cy="55" rx="45" ry="8.500" fill="#123a4e" opacity=".75"/><path d="M6 54a44 8 0 0 0 88 0" fill="none" stroke="#7fd0c0" stroke-width=".6" opacity=".45"/><ellipse cx="50" cy="58" rx="30" ry="5" fill="#ffcf9e" opacity=".3"/><g fill="currentColor" stroke="#ffe9df" stroke-opacity=".55" stroke-width=".5"><g opacity=".8"><path d="M50 47C45.2 36.5 28.4 29.2 14.7 30.9C20.8 41.5 37.2 49.4 50 47Z"/><path d="M50 47C62.8 49.4 79.2 41.5 85.3 30.9C71.6 29.2 54.8 36.5 50 47Z"/><path d="M50 47C50.6 35.2 38.3 21.4 24.7 17.1C25.3 29.5 36.8 43.8 50 47Z"/><path d="M50 47C63.2 43.8 74.7 29.5 75.3 17.1C61.7 21.4 49.4 35.2 50 47Z"/><path d="M50 47C55.8 35.9 50.6 18.3 39.9 9.3C34.8 21.4 39.2 39.2 50 47Z"/><path d="M50 47C60.8 39.2 65.2 21.4 60.1 9.3C49.4 18.3 44.2 35.9 50 47Z"/></g><path d="M50 49C41.4 39.5 21.5 36.3 7.9 41.3C17.9 50.7 37.6 54.6 50 49Z"/><path d="M50 49C62.4 54.6 82.1 50.7 92.1 41.3C78.5 36.3 58.6 39.5 50 49Z"/><path d="M50 49C48.7 38 35.1 28.6 21.7 28.5C24.1 39.9 37.1 49.8 50 49Z"/><path d="M50 49C62.9 49.8 75.9 39.9 78.3 28.5C64.9 28.6 51.3 38 50 49Z"/><path d="M50 49C54.7 39 47.6 26.2 35.8 21.5C31.9 32.2 38.2 45.3 50 49Z"/><path d="M50 49C61.8 45.3 68.1 32.2 64.2 21.5C52.4 26.2 45.3 39 50 49Z"/><path d="M50 49C59 41.5 58.5 27.3 50 18.9C41.5 27.3 41 41.5 50 49Z"/></g><path d="M50 47C45.2 36.5 28.4 29.2 14.7 30.9C20.8 41.5 37.2 49.4 50 47ZM50 47C62.8 49.4 79.2 41.5 85.3 30.9C71.6 29.2 54.8 36.5 50 47ZM50 47C50.6 35.2 38.3 21.4 24.7 17.1C25.3 29.5 36.8 43.8 50 47ZM50 47C63.2 43.8 74.7 29.5 75.3 17.1C61.7 21.4 49.4 35.2 50 47ZM50 47C55.8 35.9 50.6 18.3 39.9 9.3C34.8 21.4 39.2 39.2 50 47ZM50 47C60.8 39.2 65.2 21.4 60.1 9.3C49.4 18.3 44.2 35.9 50 47ZM50 49C41.4 39.5 21.5 36.3 7.9 41.3C17.9 50.7 37.6 54.6 50 49ZM50 49C62.4 54.6 82.1 50.7 92.1 41.3C78.5 36.3 58.6 39.5 50 49ZM50 49C48.7 38 35.1 28.6 21.7 28.5C24.1 39.9 37.1 49.8 50 49ZM50 49C62.9 49.8 75.9 39.9 78.3 28.5C64.9 28.6 51.3 38 50 49ZM50 49C54.7 39 47.6 26.2 35.8 21.5C31.9 32.2 38.2 45.3 50 49ZM50 49C61.8 45.3 68.1 32.2 64.2 21.5C52.4 26.2 45.3 39 50 49ZM50 49C59 41.5 58.5 27.3 50 18.9C41.5 27.3 41 41.5 50 49Z" fill="url(#lit)"/><ellipse cx="50" cy="37" rx="4.500" ry="9" fill="#fffdf2"/><g fill="currentColor" stroke="#fff3ea" stroke-opacity=".7" stroke-width=".5"><path d="M50 53C41.3 45.7 23.5 44.4 12.2 49.6C22 56.6 39.8 58.6 50 53Z"/><path d="M50 53C60.2 58.6 78 56.6 87.8 49.6C76.5 44.4 58.7 45.7 50 53Z"/><path d="M50 53C48 44.3 36.7 38.6 26.3 40.2C29.1 49 40.1 55.3 50 53Z"/><path d="M50 53C59.9 55.3 70.9 49 73.7 40.2C63.3 38.6 52 44.3 50 53Z"/><path d="M50 53C53.7 45.7 48.3 38.1 39 36.6C35.9 44.3 40.8 52.1 50 53Z"/><path d="M50 53C59.2 52.1 64.1 44.3 61 36.6C51.7 38.1 46.3 45.7 50 53Z"/><path d="M50 53C57.5 48.7 57.1 40.6 50 35.8C42.9 40.6 42.5 48.7 50 53Z"/></g><path d="M50 53C41.3 45.7 23.5 44.4 12.2 49.6C22 56.6 39.8 58.6 50 53ZM50 53C60.2 58.6 78 56.6 87.8 49.6C76.5 44.4 58.7 45.7 50 53ZM50 53C48 44.3 36.7 38.6 26.3 40.2C29.1 49 40.1 55.3 50 53ZM50 53C59.9 55.3 70.9 49 73.7 40.2C63.3 38.6 52 44.3 50 53ZM50 53C53.7 45.7 48.3 38.1 39 36.6C35.9 44.3 40.8 52.1 50 53ZM50 53C59.2 52.1 64.1 44.3 61 36.6C51.7 38.1 46.3 45.7 50 53ZM50 53C57.5 48.7 57.1 40.6 50 35.8C42.9 40.6 42.5 48.7 50 53Z" fill="url(#lit)"/></symbol></defs></svg>
+<canvas id="skyArt" aria-hidden="true"></canvas>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="title"><h1>2027 新年許願池</h1><p id="note"></p></div>
 </header>
 <main aria-label="許願池">
-<svg id="mirror" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="matrix(1 0 0 -1 0 120)" fill="#0b1230"><use href="#city"/><use href="#tower"/></g></svg>
+<canvas id="lakeArt" aria-hidden="true"></canvas>
 <canvas id="glow" aria-hidden="true"></canvas>
 <ul id="pool" aria-live="polite"></ul>
 <p id="tip" aria-hidden="true" hidden></p>
@@ -174,18 +175,146 @@ form{padding:6px 8px}
 const $ = id => document.getElementById(id)
 
 // ---- 煙火：在頁首放，有人許願就多放一發 ----
-const sky = $('sky'), ctx = sky.getContext('2d'), glow = $('glow'), water = glow.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)')
-const COLORS = ['#ffb08a', '#fff6e6', '#ff6b4a', '#7fd6ff']
+const sky = $('sky'), ctx = sky.getContext('2d'), skyArt = $('skyArt'), lakeArt = $('lakeArt'), glow = $('glow'), water = glow.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)'), pond = document.querySelector('main')
+const COLORS = ['#ffbf8f', '#fff3d6', '#ff7a5a', '#9fd0e8']
 let sparks = [], flashes = [], nextBurst = 0
+// ---- 油畫背景：淡淡的筆觸，一筆一筆順著水流和氣流畫。變寬或變高時才重畫 ----
+const DABS = {
+  sky: [['#18235a', '#1b2760', '#1f2b66'], ['#333273', '#3a3576', '#413878'], ['#704b78', '#7d527a', '#8a5a7b']],
+  lake: [['#4a3d6c', '#433b6c', '#52416d'], ['#232f68', '#27346e', '#202b62'], ['#121d4b', '#152152', '#101a45']],
+  star: ['#fff3dc', '#dfe4ff'], light: ['#e6c9ae', '#cdb5ae'],
+  hill: ['#4c3c6c', '#51406f', '#473969'], far: ['#35305f', '#393362', '#312d5b'], city: ['#0c1233', '#0e1538', '#0a102e'],
+}
+function seeded(n) { // 固定的亂數，重畫時長得一樣
+  return () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+}
+function easel(W, H) { // 先畫在看不見的畫布，畫好才換上去
+  // willReadFrequently：讓瀏覽器馬上畫，不要累積到最後一次卡住
+  const canvas = document.createElement('canvas'), k = Math.min(devicePixelRatio || 1, 1.5), c = canvas.getContext('2d', { willReadFrequently: true })
+  canvas.width = W * k; canvas.height = H * k
+  c.scale(k, k); c.lineCap = c.lineJoin = 'round'
+  return { canvas, c, W, H }
+}
+function hang(wall, { canvas, W, H }) {
+  wall.width = canvas.width; wall.height = canvas.height
+  wall.style.width = W + 'px'; wall.style.height = H + 'px'
+  wall.getContext('2d').drawImage(canvas, 0, 0)
+}
+// 一筆：順著 flow 走四小段，再疊一條細亮線，像厚顏料的反光
+function dab(c, r, x, y, len, width, color, flow) {
+  c.beginPath(); c.moveTo(x, y)
+  for (let i = 0, px = x, py = y; i < 4; i++) {
+    const a = flow(px, py)
+    px += Math.cos(a) * len / 4; py += Math.sin(a) * len / 4
+    c.lineTo(px, py)
+  }
+  c.strokeStyle = color; c.lineWidth = width; c.stroke()
+  if (r() < .22) { c.strokeStyle = '#ffffff0d'; c.lineWidth = width * .3; c.stroke() }
+}
+const pick = (r, list) => list[Math.floor(r() * list.length)]
+function* paint(width, shore, depth) { // 每個 yield 都可以先停一下，讓畫面不卡
+  const r = seeded(1888)
+  const shape = id => new Path2D($(id).getAttribute('d')), city = shape('city'), tower = shape('tower')
+  const band = (list, t) => pick(r, list[Math.max(0, Math.min(2, Math.floor(t * 3 + r() * 1.3 - .65)))])
+  // 天空
+  const art = easel(width, shore), { c, W, H } = art
+  const flow = (x, y) => Math.sin(x / 110 + y / 60) * .25
+  for (const [area, len, width] of [[50, 26, 7], [34, 17, 3.2]]) for (let i = Math.round(W * H / area); i > 0; i--) {
+    const x = r() * W, y = r() * H
+    dab(c, r, x - len / 2, y, len, width, band(DABS.sky, y / H), flow)
+    if (!(i & 63)) yield
+  }
+  // 星星：一點一點就好
+  for (let i = W / 16; i > 0; i--) { c.globalAlpha = .25 + r() * .6; dab(c, r, r() * W, r() * H * .6, .1, 1 + r() * 1.6, pick(r, DABS.star), flow) }
+  c.globalAlpha = 1
+  // 遠山、遠樓、城市：先圈出形狀，再在裡面上色
+  const zoom = Math.max(W / 1200, H / 120), left = W / 2 - 600 * zoom, top = H - 120 * zoom
+  // 在另一張畫布塗滿，再用形狀裁下來貼上
+  function* inside(target, path, flip, brush) {
+    const layer = easel(W, H), l = layer.c
+    yield* brush(l)
+    l.globalAlpha = 1; l.globalCompositeOperation = 'destination-in'
+    if (flip) l.transform(zoom, 0, 0, -zoom, left, 120 * zoom); else l.transform(zoom, 0, 0, zoom, left, top)
+    l.fill(path)
+    target.drawImage(layer.canvas, 0, 0, W, H)
+    yield
+  }
+  function* fill(c, colors, angle) {
+    c.fillStyle = colors[0]; c.fillRect(0, 0, W, H) // 先墊實色，邊緣才乾淨
+    for (let i = Math.round(W * H / 60); i > 0; i--) {
+      dab(c, r, r() * W, H * .25 + r() * H * .8, 15, 5.5, pick(r, colors), () => angle + r() * .5 - .25)
+      if (!(i & 63)) yield
+    }
+  }
+  const hills = new Path2D('M0 120V92C60 84 110 70 180 74S300 92 370 82S500 58 590 66S720 88 800 78S950 54 1040 64S1150 84 1200 76V120Z')
+  const far = new Path2D(); far.addPath(city, { a: -1, b: 0, c: 0, d: 1.18, e: 1170, f: -22 })
+  yield* inside(c, hills, false, c => fill(c, DABS.hill, .15))
+  yield* inside(c, far, false, c => fill(c, DABS.far, 1.5))
+  for (const path of [city, tower]) {
+    yield* inside(c, path, false, function* (c) {
+      yield* fill(c, DABS.city, 1.5)
+      if (path === city) for (let i = W / 9; i > 0; i--) { c.globalAlpha = .3 + r() * .4; dab(c, r, r() * W, H * .6 + r() * H * .38, 2.5, 2.2, pick(r, DABS.light), () => 1.5) }
+    })
+  }
+  for (let y = 37; y < 87; y += 7) for (let x = 789; x < 812; x += 6) dab(c, r, left + x * zoom, top + y * zoom, 4 * zoom, 1.3 * zoom, pick(r, DABS.light), () => 0)
+  for (let x = 6; x < W; x += 15) { dab(c, r, x - 3, H - 3, 6, 5, '#ffbf8f33', () => 0); dab(c, r, x, H - 3, .1, 2, '#e8cdb4', () => 0) }
+  hang(skyArt, art)
+  // 湖面
+  const lake = easel(width, depth), size = Math.max(1, Math.sqrt(lake.W * lake.H / 470000)) // 大螢幕筆觸跟著變大，筆數才不會爆增
+  const wave = (x, y) => Math.sin(y / 18 + x / 120) * .2 + Math.sin(x / 47 + y / 90) * .16
+  for (const [area, len, width] of [[62, 34, 7], [52, 24, 3.4]]) for (let i = Math.round(lake.W * lake.H / area / size ** 2); i > 0; i--) {
+    const x = r() * lake.W, y = r() * lake.H
+    dab(lake.c, r, x - len / 2, y, len * size, width * size, band(DABS.lake, Math.min(1, (y / lake.H) ** .6 * 1.05)), wave)
+    if (!(i & 63)) yield
+  }
+  lake.c.globalAlpha = .4
+  for (const path of [city, tower]) yield* inside(lake.c, path, true, function* (c) {
+    for (let i = Math.round(W * H / 45); i > 0; i--) { dab(c, r, r() * W - 10, r() * H, 20, 5, pick(r, DABS.city), wave); if (!(i & 63)) yield }
+  })
+  hang(lakeArt, lake)
+  still = document.createElement('canvas')
+  hang(still, lake) // 留一份原圖，水流從這裡取
+}
+// 水流：把湖面切成細條，每條慢慢左右、上下晃一點；越靠近自己晃越多
+let still
+function ripple(t) {
+  if (!still) return
+  const c = lakeArt.getContext('2d'), W = still.width, H = still.height, k = W / lakeArt.clientWidth, strip = 4, edge = 12 * k
+  const end = Math.min(H, pond.clientHeight * k)
+  for (let y = 0; y < end; y += strip) {
+    const d = y / k, near = Math.min(1, d / 300)
+    const x = (Math.sin(d / 34 - t / 1500) * 3.5 + Math.sin(d / 83 + t / 2300) * 4.5) * near * k
+    const from = Math.max(0, Math.min(H - strip - 1, y + Math.sin(d / 47 - t / 1300) * 3 * near * k))
+    c.drawImage(still, 0, from, W, strip + 1, x - edge, y, W + edge * 2, strip + 1)
+  }
+}
+// 會動的筆觸。波光：靠岸的細碎、靠近自己的寬；城市燈火：從岸邊往下拖的長倒影
+const some = (n, make) => Array.from({ length: n }, make), rand = Math.random
+const GLINTS = some(90, () => ({ x: rand(), y: rand() ** 1.5, p: rand() * 7, s: .6 + rand() * .8 }))
+const LAMPS = some(16, (_, i) => ({ x: (i + .2 + rand() * .6) / 16, len: .4 + rand() * .6, p: rand() * 7, color: COLORS[rand() < .8 ? 0 : 1] }))
 function fit() { sky.width = sky.clientWidth; sky.height = sky.clientHeight; glow.width = glow.clientWidth; glow.height = glow.clientHeight }
-addEventListener('resize', fit)
+let painting, waiting, hung = { width: 0, shore: 0, depth: 0 }
+function repaint() {
+  const width = pond.clientWidth, shore = sky.clientHeight, depth = pond.clientHeight
+  // 變矮（鍵盤打開、網址列出現）不用重畫
+  if (!width || width === hung.width && shore <= hung.shore && depth <= hung.depth) return
+  hung = { width, shore, depth: depth + 90 } // 多畫一點，網址列收起來也夠
+  const strokes = paint(width, shore, hung.depth)
+  clearTimeout(painting)
+  ;(function step() {
+    const stop = performance.now() + 9
+    while (performance.now() < stop) if (strokes.next().done) return
+    painting = setTimeout(step, 4)
+  })()
+}
+new ResizeObserver(() => { fit(); if (calm.matches) draw(0); clearTimeout(waiting); waiting = setTimeout(repaint, 120) }).observe(pond)
 let last = 0
 function draw(t) {
-  if (calm.matches) { ctx.clearRect(0, 0, sky.width, sky.height); water.clearRect(0, 0, glow.width, glow.height); return }
-  requestAnimationFrame(draw)
+  if (calm.matches) { ctx.clearRect(0, 0, sky.width, sky.height); reflect(0); return }
   if (t - last < 33) return // 30fps 就夠，省電
   last = t
   ctx.clearRect(0, 0, sky.width, sky.height)
+  ctx.lineCap = 'round'
   if (t > nextBurst) {
     nextBurst = t + 1600
     const x = sky.width * (.3 + Math.random() * .7), y = sky.height * (.1 + Math.random() * .45)
@@ -204,40 +333,60 @@ function draw(t) {
     ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 5, p.y - p.vy * 5); ctx.stroke()
   }
   ctx.globalAlpha = 1
+  ripple(t)
   reflect(t)
 }
-// 湖面反光：把天空那張畫布上下顛倒，一條一條左右晃著貼上來
+// 湖面的光，全部一起畫
 function reflect(t) {
   flashes = flashes.filter(f => (f.life -= .025) > 0)
-  if (!glow.height || !sky.height) return // 矮畫面不顯示
-  water.clearRect(0, 0, glow.width, glow.height)
-  const strip = 2, scale = sky.height / glow.height
-  for (let y = 0; y < glow.height; y += strip) {
+  const W = glow.width, H = glow.height, shore = sky.height
+  if (!H || !shore) return // 矮畫面不顯示
+  water.clearRect(0, 0, W, H)
+  // 城市燈火，101 那條最長最亮（位置跟著頁首的圖縮放）
+  const tower = { x: .5 + 200 * Math.max(W / 1200, shore / 120) / W, len: .95, p: 0, color: COLORS[0], wide: 2 }
+  water.lineCap = 'round'; water.lineWidth = 3.4
+  for (const l of [...LAMPS, tower]) {
+    water.strokeStyle = l.color
+    for (let y = 4; y < l.len * shore; y += 8) {
+      const w = (5 + y / 11) * (l.wide || 1) * (.7 + .3 * Math.sin(y * 1.7 + l.p)), x = l.x * W + Math.sin(y * .3 + t / 520 + l.p) * (1.5 + y / 22)
+      water.globalAlpha = (1 - y / (l.len * shore)) * .32 * (.7 + .3 * Math.sin(t / 410 + y + l.p))
+      water.beginPath(); water.moveTo(x - w / 2, y); water.lineTo(x + w / 2, y); water.stroke()
+    }
+  }
+  // 煙火倒影：把天空那張畫布上下顛倒，一條一條左右晃著貼上來
+  for (let y = 0; y < shore; y += 2) {
     const sway = Math.sin(y / 10 + t / 320) * (1 + y / 70) // 離岸越遠晃越大
-    water.drawImage(sky, 0, Math.max(0, sky.height - (y + strip) * scale), sky.width, strip * scale, sway, y, glow.width, strip)
+    water.globalAlpha = .35 * Math.min(1, (shore - y) / (shore * .4))
+    water.drawImage(sky, 0, Math.max(0, shore - y - 2), W, 2, sway, y, W, 2)
   }
   // 爆開的瞬間，水面亮一片
   for (const f of flashes) {
-    const r = glow.height * .6
+    const r = shore * .6
     water.save()
     water.translate(f.x, 0); water.scale(1, 2)
     const g = water.createRadialGradient(0, 0, 0, 0, 0, r)
     g.addColorStop(0, f.color); g.addColorStop(1, f.color + '00')
-    water.globalAlpha = f.life * .5; water.fillStyle = g
+    water.globalAlpha = f.life * .25; water.fillStyle = g
     water.fillRect(-r, 0, r * 2, r)
     water.restore()
   }
+  // 波光
+  for (const g of GLINTS) {
+    const near = g.y, x = (g.x * W + t * .004 * (1 + near)) % W, y = near * H, w = (6 + near * 22) * g.s
+    water.globalAlpha = Math.max(0, Math.sin(t / 1300 * g.s + g.p)) ** 2 * .22
+    water.strokeStyle = near < .2 ? COLORS[0] : '#7fa6dc'; water.lineWidth = 2 + near * 2
+    water.beginPath(); water.moveTo(x - w, y); water.quadraticCurveTo(x, y - 3, x + w, y + 1); water.stroke()
+  }
 }
-calm.onchange = () => { if (!calm.matches) requestAnimationFrame(draw) }
-fit(); requestAnimationFrame(draw)
+fit()
 
-// ---- 聊天室：Supabase Realtime Broadcast，聊天不進資料庫，只有願望會 ----
+// ---- 聊天室：Supabase Realtime Broadcast，即時訊息走這裡 ----
 // ponytail: 直接用 WebSocket，省掉 supabase-js；要登入再換
 const API = '%VITE_SUPABASE_URL%', KEY = '%VITE_SUPABASE_KEY%'
 const WS = API.replace('https', 'wss') + '/realtime/v1/websocket?vsn=1.0.0&apikey=' + KEY
 const aside = document.querySelector('aside'), TOPIC = 'realtime:nye-2027'
 const log = $('log'), nameBox = $('name'), textBox = $('text'), sendBtn = $('send'), pool = $('pool')
-let ws, ref = 0, retry = 0, joined = false, joinedAt = 0, askAgain, lastSent = 0
+let ws, ref = 0, retry = 0, joined = false, lastSent = 0
 
 const FACES = ['#c2325f', '#00737d', '#1f6b4a', '#455a64', '#4f5bb5', '#7a4a3a', '#a8431f', '#7b3f98']
 function floatHeart() {
@@ -262,8 +411,7 @@ function bubble({ name, text }) {
   row.append(face, p)
   return row
 }
-// ---- 許願池：願望就是 id 以 w- 開頭的訊息，傳送、保存、補紀錄都跟聊天共用 ----
-// 用 id 分辨，還沒重新整理的舊網頁轉傳時才不會弄丟
+// ---- 許願池：願望就是 id 以 w- 開頭的訊息，傳送和保存都跟聊天共用 ----
 const WISH_MAX = 60
 const isWish = m => m.id.startsWith('w-')
 function lantern({ name, text }) {
@@ -349,11 +497,10 @@ function hold(near) {
 }
 function float(t) {
   if (calm.matches) { for (const b of boats) b.li.style.transform = b.svg.style.rotate = ''; return }
-  requestAnimationFrame(float)
-  const step = Math.min((t - floated) / 16.7, 3), view = pool.scrollTop
+  const step = Math.min((t - floated) / 16.7, 3), view = pool.scrollTop, bottom = view + pool.clientHeight
   floated = t
   const near = boats.filter(b => {
-    if (t > b.free && b.top + b.h > view - 80 && b.top < view + pool.clientHeight + 80) return true
+    if (t > b.free && b.top + b.h > view - 80 && b.top < bottom + 80) return true
     if (b.x || b.y) { b.x = b.y = b.vx = b.vy = b.grip = 0; b.li.style.transform = '' } // 看不到的不算，放回原位
   })
   let speed = 0
@@ -422,8 +569,14 @@ pool.onclick = e => {
   }
 }
 new ResizeObserver(measure).observe(pool)
-calm.addEventListener('change', () => { if (!calm.matches) requestAnimationFrame(float) })
-requestAnimationFrame(float)
+// 煙火、水面、蓮花共用一個動畫迴圈；開了「減少動態效果」就只畫一次
+let frame
+function animate(t) {
+  draw(t); float(t)
+  if (!calm.matches) frame = requestAnimationFrame(animate)
+}
+calm.onchange = () => { cancelAnimationFrame(frame); animate(performance.now()) }
+frame = requestAnimationFrame(animate)
 function renderPool(fresh) {
   const all = msgs.filter(isWish)
   if (fresh.length === 1 && all.at(-1) === fresh[0]) {
@@ -438,20 +591,16 @@ function renderPool(fresh) {
   measure()
   $('note').textContent = all.length ? `${all.length} 個願望，碰一下蓮花看內容` : '新年快樂，來點第一盞燈吧'
 }
-// ---- 紀錄：存在自己的瀏覽器；剛進來的人向在線的人要最近 50 則訊息和 50 個願望 ----
-// ponytail: 聊天不存資料庫。所有人都離開後，新來的人就看不到舊聊天；願望另外存在 nye_wishes
+// ---- 紀錄：資料庫有一份，自己的瀏覽器也留一份，資料庫連不上時照樣看得到 ----
 let msgs = []
-// 分開算，聊天再多也不會把願望擠掉。聊天放後面：舊網頁只收最後 50 則
-const recent = n => [...msgs.filter(isWish).slice(-n), ...msgs.filter(m => !isWish(m)).slice(-n)]
 const outbox = new Map() // 送出但伺服器還沒確認的訊息，重連後補送
-const owed = new Map() // 新來的人 → 還沒有人給他的訊息 id
-const seen = new Set(), online = new Set(), me = crypto.randomUUID()
+const seen = new Set(), online = new Set()
 // 剛好切在表情符號中間會留下半個字，伺服器會拒收
 const cut = (s, max) => s.trim().slice(0, max).replace(/[\ud800-\udbff]$/, '')
 function clean(m) {
-  if (!m || typeof m.name !== 'string' || typeof m.text !== 'string' || !m.text.trim()) return
+  if (!m || typeof m.id !== 'string' || !m.id || typeof m.name !== 'string' || typeof m.text !== 'string' || !m.text.trim()) return
   if (m.id === 'old1') return // 開發時漏出去的測試訊息，還存在一些人的瀏覽器裡
-  const id = typeof m.id === 'string' ? m.id.slice(0, 40) : crypto.randomUUID()
+  const id = m.id.slice(0, 40)
   return {
     id,
     t: typeof m.t === 'number' && m.t > 0 ? Math.min(m.t, Date.now()) : Date.now(),
@@ -473,9 +622,9 @@ function add(list) {
   if (!fresh.length) return
   updateAtBottom()
   msgs = [...msgs, ...fresh].sort((a, b) => a.t - b.t)
-  msgs = recent(200)
-  renderPool(fresh.filter(isWish))
-  const chat = fresh.filter(m => !isWish(m))
+  msgs = [...msgs.filter(isWish).slice(-200), ...msgs.filter(m => !isWish(m)).slice(-200)] // 分開算，聊天再多也不會把願望擠掉
+  const wishes = fresh.filter(isWish), chat = fresh.filter(m => !isWish(m))
+  if (wishes.length) renderPool(wishes)
   if (chat.length === 1 && msgs.at(-1) === chat[0]) {
     log.append(bubble(chat[0]))
     if (log.childElementCount > 200) log.firstChild.remove()
@@ -529,11 +678,9 @@ function connect() {
       if (m.payload.status === 'ok') outbox.delete(m.ref)
     } else if (m.event === 'phx_reply') {
       if (m.payload.status !== 'ok') return drop()
-      clearTimeout(giveUp); retry = 0; joinedAt = Date.now(); setJoined(true)
+      clearTimeout(giveUp); retry = 0; setJoined(true)
       push('presence', { type: 'presence', event: 'track', payload: {} })
-      broadcast('hi', { who: me }) // 重連時也會補回漏掉的訊息
-      clearTimeout(askAgain)
-      askAgain = setTimeout(() => { if (canSend()) broadcast('hi', { who: me }) }, 6000 + Math.random() * 2000)
+      load() // 補上連線前、斷線時漏掉的訊息
       const lost = [...outbox.values()]
       outbox.clear()
       lost.forEach(sendMsg) // 對方用 id 去重，不會出現兩次
@@ -550,46 +697,43 @@ function connect() {
 function receive(event, x) {
   if (event === 'heart') floatHeart()
   else if (event === 'msg') add([{ ...x, t: Date.now() }]) // 用自己的時間，避免對方時鐘不準
-  else if (event === 'hi') {
-    // 隨機等一下，只補別人沒給到的
-    // ponytail: 同時最多回 30 人，避免被洗；沒排到的人 6～8 秒後會自己再問一次
-    const waiting = owed.has(x.who)
-    if (typeof x.who !== 'string' || x.who.length > 40 || !msgs.length || (!waiting && owed.size >= 30)) return
-    owed.set(x.who, new Set(recent(50).map(m => m.id)))
-    if (waiting) return // 等待中又重連：換成最新名單，不另外排隊
-    setTimeout(() => {
-      const ids = owed.get(x.who)
-      owed.delete(x.who)
-      if (canSend() && ids.size) broadcast('log', { to: x.who, msgs: msgs.filter(m => ids.has(m.id)) })
-    }, Math.random() * Math.min(100 + online.size * 100, 5000)) // 人越多等越散，免得大家同時回
-  } else if (event === 'log' && Array.isArray(x.msgs)) {
-    for (const m of x.msgs) owed.get(x.to)?.delete(m?.id)
-    if (x.to !== me || Date.now() - joinedAt > 15000) return // 只在剛進房時收，避免被灌假紀錄
-    if (x.msgs.length) clearTimeout(askAgain)
-    add(x.msgs.slice(-100))
-  }
 }
-// ---- 願望存資料庫：表和權限在 nye_wishes.sql ----
-const WISHES = API + '/rest/v1/nye_wishes'
-async function saveWish(m, tries = 0) {
+// ---- 願望和聊天都存資料庫：表和權限在 nye_wishes.sql、nye_chat.sql ----
+const WISHES = API + '/rest/v1/nye_wishes', CHAT = API + '/rest/v1/nye_chat'
+// 自己傳的先記在瀏覽器，存進資料庫才劃掉；斷線或關掉網頁，下次打開會再試
+const unsaved = () => { try { return JSON.parse(localStorage.nyeUnsaved).map(clean).filter(Boolean) } catch { return [] } } // 沒有或壞掉就當作空的
+function remember(m, on) {
+  try { localStorage.nyeUnsaved = JSON.stringify([...unsaved().filter(x => x.id !== m.id), ...on ? [m] : []].slice(-50)) } catch {}
+}
+// old：幫忙補存舊訊息，帶上原本的時間，試 5 次就算了；自己的新訊息由資料庫蓋章，一直試到成功
+async function saveMsg(m, old = false, tries = 0) {
+  const row = { id: m.id, name: m.name, text: m.text }
+  if (old && !isWish(m)) row.sent_at = new Date(m.t).toISOString()
   try {
-    const r = await fetch(WISHES, {
-      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: m.id, name: m.name, text: m.text }),
+    const r = await fetch(isWish(m) ? WISHES : CHAT, {
+      method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(row),
     })
-    if (r.status < 500 && r.status !== 429) return // 409 = 已經存過了
+    if (r.status < 500 && r.status !== 429) return old || remember(m, false) // 409 = 已經存過了
   } catch {}
-  if (tries < 5) setTimeout(saveWish, 2000 * 2 ** tries, m, tries + 1)
+  if (!old || tries < 5) setTimeout(saveMsg, Math.min(2000 * 2 ** tries, 60000), m, old, tries + 1)
 }
-async function loadWishes() {
-  const r = await fetch(WISHES + '?select=id,name,text,created_at&order=created_at.desc&limit=200', { headers: { apikey: KEY } })
+async function loadSaved(table, time, old) {
+  const r = await fetch(`${table}?select=id,name,text,t:${time}&order=${time}.desc&limit=200`, { headers: { apikey: KEY } })
   if (!r.ok) return
-  const rows = await r.json(), saved = new Set(rows.map(w => w.id))
-  add(rows.map(w => ({ ...w, t: Date.parse(w.created_at) })))
-  // 建表前許的願、還開著舊網頁的人許的願，只在大家的瀏覽器裡：幫忙補存。只補元旦當天的，之後刪掉的才不會復活
-  for (const m of msgs) if (isWish(m) && !saved.has(m.id) && m.t < Date.parse('2027-01-02T00:00+08:00')) saveWish(m)
+  const rows = await r.json(), saved = new Set(rows.map(m => m.id))
+  // 由舊到新：時鐘慢的裝置會把時間都壓成現在，順序才不會反
+  add(rows.reverse().map(m => ({ ...m, t: Date.parse(m.t) })))
+  for (const m of old) if (!saved.has(m.id)) saveMsg(m, true)
 }
-loadWishes().catch(() => {}) // 讀不到就先用瀏覽器裡的紀錄
+// 讀不到就先用瀏覽器裡的紀錄，下次連線再讀
+function load(old = []) {
+  loadSaved(WISHES, 'created_at', old.filter(isWish)).catch(() => {})
+  loadSaved(CHAT, 'sent_at', old.filter(m => !isWish(m))).catch(() => {})
+}
+// 建表前的訊息只在大家的瀏覽器裡：元旦當天幫忙補存，過了就停，之後刪掉的才不會復活
+// ponytail: 2027-01-02 起 old 相關的程式可以整段刪掉
+load(Date.now() < Date.parse('2027-01-02T00:00+08:00') ? msgs : [])
+for (const m of unsaved()) saveMsg(m)
 let myName = '', asked = false, pending
 function setName(n) {
   myName = n = cut(n, 16)
@@ -616,7 +760,7 @@ $('ask').onclose = () => {
   setName(nameBox.value)
   try { localStorage.nyeName = myName } catch {}
   (pending || $('form')).querySelector('input').focus()
-  pending?.requestSubmit()
+  pending?.querySelector('button:not([type])').click() // 舊 iPhone 沒有 requestSubmit
 }
 // 中文選字時按 Enter 不送出
 textBox.onkeydown = $('wish').onkeydown = nameBox.onkeydown = e => { if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault() }
@@ -653,12 +797,14 @@ function submit(e, box, max, prefix) {
   lastSent = Date.now()
   const m = { id: prefix + crypto.randomUUID(), t: Date.now(), name: myName, text }
   sendMsg(m)
+  remember(m, true)
+  saveMsg(m)
   add([m])
   box.value = ''
-  return m
+  return true
 }
 $('form').onsubmit = e => { if (submit(e, textBox, 200, '')) toBottom() }
-$('wishForm').onsubmit = e => { const m = submit(e, $('wish'), WISH_MAX, 'w-'); if (m) { saveWish(m); pool.scrollTop = 0 } }
+$('wishForm').onsubmit = e => { if (submit(e, $('wish'), WISH_MAX, 'w-')) pool.scrollTop = 0 }
 // 按按鈕時游標留在打字框，手機版面才不會跳動害人點空
 sendBtn.onmousedown = $('toss').onmousedown = e => e.preventDefault()
 connect()
